@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <title>case-flip-live-warden · 翻拍员大屏截图</title>
+  <desc>病案翻拍现场实时留痕大屏：红黄绿反馈 + 时间线 + 缺陷分布柱状图</desc>
+
+  <!-- 背景 -->
+  <rect width="1280" height="800" fill="#0e1521"/>
+  <!-- 顶部栏 -->
+  <rect x="0" y="0" width="1280" height="56" fill="#172033"/>
+  <text x="24" y="36" fill="#e6edf3" font-size="18" font-weight="700">case-flip-live-warden · 翻拍员工作大屏</text>
+  <text x="980" y="36" fill="#7d8590" font-size="13">规则版本：default-v1</text>
+  <text x="1130" y="36" fill="#7d8590" font-size="13">2026-06-30 11:22</text>
+
+  <!-- 实时统计 5 块 -->
+  <g transform="translate(24,80)">
+    <!-- total -->
+    <rect width="232" height="100" rx="8" fill="#172033" stroke="#30363d"/>
+    <text x="16" y="28" fill="#7d8590" font-size="13">今日翻拍总数</text>
+    <text x="16" y="74" fill="#e6edf3" font-size="36" font-weight="700">2,847</text>
+    <!-- pass -->
+    <g transform="translate(248,0)">
+      <rect width="232" height="100" rx="8" fill="#172033" stroke="#238636"/>
+      <text x="16" y="28" fill="#7d8590" font-size="13">通过 (pass)</text>
+      <text x="16" y="74" fill="#3fb950" font-size="36" font-weight="700">2,201</text>
+    </g>
+    <!-- warn -->
+    <g transform="translate(496,0)">
+      <rect width="232" height="100" rx="8" fill="#172033" stroke="#9e6a03"/>
+      <text x="16" y="28" fill="#7d8590" font-size="13">警示 (warn)</text>
+      <text x="16" y="74" fill="#d29922" font-size="36" font-weight="700">498</text>
+    </g>
+    <!-- fail -->
+    <g transform="translate(744,0)">
+      <rect width="232" height="100" rx="8" fill="#172033" stroke="#da3633"/>
+      <text x="16" y="28" fill="#7d8590" font-size="13">阻断 (fail)</text>
+      <text x="16" y="74" fill="#f85149" font-size="36" font-weight="700">148</text>
+    </g>
+    <!-- unknown -->
+    <g transform="translate(992,0)">
+      <rect width="232" height="100" rx="8" fill="#172033" stroke="#30363d"/>
+      <text x="16" y="28" fill="#7d8590" font-size="13">未知 (unknown)</text>
+      <text x="16" y="74" fill="#7d8590" font-size="36" font-weight="700">0</text>
+    </g>
+  </g>
+
+  <!-- 时间线面板 -->
+  <g transform="translate(24,200)">
+    <rect width="744" height="280" rx="8" fill="#172033" stroke="#30363d"/>
+    <text x="20" y="32" fill="#e6edf3" font-size="15" font-weight="700">最近 20 张翻拍 · 时间线</text>
+    <!-- 表头 -->
+    <text x="20" y="58" fill="#7d8590" font-size="12">时间</text>
+    <text x="160" y="58" fill="#7d8590" font-size="12">操作员</text>
+    <text x="280" y="58" fill="#7d8590" font-size="12">verdict</text>
+    <text x="380" y="58" fill="#7d8590" font-size="12">blur / corner / skew</text>
+    <text x="580" y="58" fill="#7d8590" font-size="12">onnx class</text>
+    <text x="680" y="58" fill="#7d8590" font-size="12">sm3_node_hash</text>
+    <line x1="20" y1="64" x2="724" y2="64" stroke="#30363d"/>
+
+    <!-- 行 1 - pass (绿) -->
+    <g transform="translate(0,84)">
+      <rect width="744" height="20" rx="4" fill="#1f3a26"/>
+      <text x="20" y="14" fill="#c9d1d9" font-size="12">11:22:18</text>
+      <text x="160" y="14" fill="#c9d1d9" font-size="12">op-013</text>
+      <circle cx="288" cy="10" r="6" fill="#3fb950"/>
+      <text x="302" y="14" fill="#3fb950" font-size="12" font-weight="700">pass</text>
+      <text x="380" y="14" fill="#c9d1d9" font-size="12">82.4 / 4.1 / 0.8°</text>
+      <text x="580" y="14" fill="#c9d1d9" font-size="12">clear</text>
+      <text x="680" y="14" fill="#7d8590" font-size="10" font-family="ui-monospace,Menlo,monospace">7a3f...e1c9</text>
+    </g>
+    <!-- 行 2 - warn (黄) -->
+    <g transform="translate(0,108)">
+      <rect width="744" height="20" rx="4" fill="#3a2f1a"/>
+      <text x="20" y="14" fill="#c9d1d9" font-size="12">11:22:09</text>
+      <text x="160" y="14" fill="#c9d1d9" font-size="12">op-007</text>
+      <circle cx="288" cy="10" r="6" fill="#d29922"/>
+      <text x="302" y="14" fill="#d29922" font-size="12" font-weight="700">warn</text>
+      <text x="380" y="14" fill="#c9d1d9" font-size="12">58.7 / 8.3 / 3.4°</text>
+      <text x="580" y="14" fill="#c9d1d9" font-size="12">skew</text>
+      <text x="680" y="14" fill="#7d8590" font-size="10" font-family="ui-monospace,Menlo,monospace">d4b2...9f08</text>
+    </g>
+    <!-- 行 3 - fail (红) -->
+    <g transform="translate(0,132)">
+      <rect width="744" height="20" rx="4" fill="#3a1f23"/>
+      <text x="20" y="14" fill="#c9d1d9" font-size="12">11:21:55</text>
+      <text x="160" y="14" fill="#c9d1d9" font-size="12">op-013</text>
+      <circle cx="288" cy="10" r="6" fill="#f85149"/>
+      <text x="302" y="14" fill="#f85149" font-size="12" font-weight="700">fail</text>
+      <text x="380" y="14" fill="#c9d1d9" font-size="12">22.1 / 4.2 / 0.5°</text>
+      <text x="580" y="14" fill="#c9d1d9" font-size="12">blur</text>
+      <text x="680" y="14" fill="#7d8590" font-size="10" font-family="ui-monospace,Menlo,monospace">2c81...a73b</text>
+    </g>
+    <!-- 行 4 - pass -->
+    <g transform="translate(0,156)">
+      <text x="20" y="14" fill="#c9d1d9" font-size="12">11:21:42</text>
+      <text x="160" y="14" fill="#c9d1d9" font-size="12">op-019</text>
+      <circle cx="288" cy="10" r="6" fill="#3fb950"/>
+      <text x="302" y="14" fill="#3fb950" font-size="12" font-weight="700">pass</text>
+      <text x="380" y="14" fill="#c9d1d9" font-size="12">74.5 / 5.0 / 1.2°</text>
+      <text x="580" y="14" fill="#c9d1d9" font-size="12">clear</text>
+      <text x="680" y="14" fill="#7d8590" font-size="10" font-family="ui-monospace,Menlo,monospace">8e0c...5d12</text>
+    </g>
+    <!-- 行 5 - warn -->
+    <g transform="translate(0,180)">
+      <rect width="744" height="20" rx="4" fill="#3a2f1a"/>
+      <text x="20" y="14" fill="#c9d1d9" font-size="12">11:21:28</text>
+      <text x="160" y="14" fill="#c9d1d9" font-size="12">op-002</text>
+      <circle cx="288" cy="10" r="6" fill="#d29922"/>
+      <text x="302" y="14" fill="#d29922" font-size="12" font-weight="700">warn</text>
+      <text x="380" y="14" fill="#c9d1d9" font-size="12">62.3 / 12.6 / 4.1°</text>
+      <text x="580" y="14" fill="#c9d1d9" font-size="12">corner</text>
+      <text x="680" y="14" fill="#7d8590" font-size="10" font-family="ui-monospace,Menlo,monospace">f1a9...0b27</text>
+    </g>
+    <!-- 行 6 - fail (复印痕迹) -->
+    <g transform="translate(0,204)">
+      <rect width="744" height="20" rx="4" fill="#3a1f23"/>
+      <text x="20" y="14" fill="#c9d1d9" font-size="12">11:21:11</text>
+      <text x="160" y="14" fill="#c9d1d9" font-size="12">op-007</text>
+      <circle cx="288" cy="10" r="6" fill="#f85149"/>
+      <text x="302" y="14" fill="#f85149" font-size="12" font-weight="700">fail</text>
+      <text x="380" y="14" fill="#c9d1d9" font-size="12">71.0 / 0.3 / 0.0°</text>
+      <text x="580" y="14" fill="#c9d1d9" font-size="12">copy</text>
+      <text x="680" y="14" fill="#7d8590" font-size="10" font-family="ui-monospace,Menlo,monospace">b55d...3e4f</text>
+    </g>
+    <!-- 省略行占位 -->
+    <g transform="translate(0,228)">
+      <text x="20" y="14" fill="#7d8590" font-size="11">… 余下 14 行（最近 20 张滚动）</text>
+    </g>
+  </g>
+
+  <!-- 缺陷分布柱状图 -->
+  <g transform="translate(792,200)">
+    <rect width="464" height="280" rx="8" fill="#172033" stroke="#30363d"/>
+    <text x="20" y="32" fill="#e6edf3" font-size="15" font-weight="700">缺陷分布（最近 100 张 · ONNX 分类）</text>
+
+    <!-- 柱状图 5 类 -->
+    <text x="20" y="64" fill="#7d8590" font-size="12">clear</text>
+    <rect x="120" y="52" width="276" height="14" fill="#3fb950" rx="2"/>
+    <text x="404" y="64" fill="#c9d1d9" font-size="12">69</text>
+
+    <text x="20" y="92" fill="#7d8590" font-size="12">blur</text>
+    <rect x="120" y="80" width="48" height="14" fill="#d29922" rx="2"/>
+    <text x="176" y="92" fill="#c9d1d9" font-size="12">12</text>
+
+    <text x="20" y="120" fill="#7d8590" font-size="12">corner</text>
+    <rect x="120" y="108" width="40" height="14" fill="#f85149" rx="2"/>
+    <text x="168" y="120" fill="#c9d1d9" font-size="12">10</text>
+
+    <text x="20" y="148" fill="#7d8590" font-size="12">skew</text>
+    <rect x="120" y="136" width="28" height="14" fill="#db6d28" rx="2"/>
+    <text x="156" y="148" fill="#c9d1d9" font-size="12">7</text>
+
+    <text x="20" y="176" fill="#7d8590" font-size="12">copy</text>
+    <rect x="120" y="164" width="12" height="14" fill="#a371f7" rx="2"/>
+    <text x="140" y="176" fill="#c9d1d9" font-size="12">2</text>
+
+    <!-- signoff 事件 -->
+    <line x1="20" y1="200" x2="444" y2="200" stroke="#30363d"/>
+    <text x="20" y="222" fill="#7d8590" font-size="12">最近一次规则签核</text>
+    <text x="20" y="244" fill="#c9d1d9" font-size="12">v1 → v2 (blur pass_at 70→75) by ic-A &amp; ic-B</text>
+    <text x="20" y="264" fill="#7d8590" font-size="11">2026-06-30 10:14 · node_id signoff-20260630-1014</text>
+  </g>
+
+  <!-- 最近一次翻拍详情 -->
+  <g transform="translate(24,500)">
+    <rect width="1232" height="276" rx="8" fill="#172033" stroke="#30363d"/>
+    <text x="20" y="32" fill="#e6edf3" font-size="15" font-weight="700">最近一次翻拍详情</text>
+
+    <!-- 左半：5 维评分卡片 -->
+    <g transform="translate(20,52)">
+      <text x="0" y="14" fill="#7d8590" font-size="12">blur  (BRISQUE + PIQE + Laplacian 融合)</text>
+      <text x="0" y="44" fill="#3fb950" font-size="22" font-weight="700">82.4</text>
+      <text x="60" y="44" fill="#7d8590" font-size="11">≥ 70 = pass</text>
+
+      <g transform="translate(220,0)">
+        <text x="0" y="14" fill="#7d8590" font-size="12">corner  (Canny + 投影)</text>
+        <text x="0" y="44" fill="#3fb950" font-size="22" font-weight="700">4.1%</text>
+        <text x="58" y="44" fill="#7d8590" font-size="11">≤ 8 = pass</text>
+      </g>
+
+      <g transform="translate(440,0)">
+        <text x="0" y="14" fill="#7d8590" font-size="12">skew  (透视估计)</text>
+        <text x="0" y="44" fill="#3fb950" font-size="22" font-weight="700">0.8°</text>
+        <text x="58" y="44" fill="#7d8590" font-size="11">≤ 5° = pass</text>
+      </g>
+
+      <g transform="translate(660,0)">
+        <text x="0" y="14" fill="#7d8590" font-size="12">onnx class  (MobileNetV3-Small)</text>
+        <text x="0" y="44" fill="#3fb950" font-size="22" font-weight="700">clear</text>
+        <text x="68" y="44" fill="#7d8590" font-size="11">p=0.94</text>
+      </g>
+
+      <g transform="translate(900,0)">
+        <text x="0" y="14" fill="#7d8590" font-size="12">verdict</text>
+        <circle cx="14" cy="38" r="14" fill="#3fb950"/>
+        <text x="38" y="44" fill="#3fb950" font-size="22" font-weight="700">pass</text>
+        <text x="100" y="44" fill="#7d8590" font-size="11">block_reshoot=False</text>
+      </g>
+    </g>
+
+    <!-- 中间分割线 -->
+    <line x1="20" y1="120" x2="1212" y2="120" stroke="#30363d"/>
+
+    <!-- 下半：元数据 + SM3 节点 + 锚定 -->
+    <g transform="translate(20,140)">
+      <text x="0" y="14" fill="#7d8590" font-size="12">device_fingerprint</text>
+      <text x="0" y="34" fill="#c9d1d9" font-size="12" font-family="ui-monospace,Menlo,monospace">a4f8-7e21-9b3c-…-d6e1</text>
+
+      <g transform="translate(280,0)">
+        <text x="0" y="14" fill="#7d8590" font-size="12">operator_id</text>
+        <text x="0" y="34" fill="#c9d1d9" font-size="12">op-013</text>
+      </g>
+
+      <g transform="translate(440,0)">
+        <text x="0" y="14" fill="#7d8590" font-size="12">captured_at</text>
+        <text x="0" y="34" fill="#c9d1d9" font-size="12" font-family="ui-monospace,Menlo,monospace">2026-06-30T11:22:18+08:00</text>
+      </g>
+
+      <g transform="translate(800,0)">
+        <text x="0" y="14" fill="#7d8590" font-size="12">rule_version_id</text>
+        <text x="0" y="34" fill="#c9d1d9" font-size="12">default-v1</text>
+      </g>
+
+      <g transform="translate(960,0)">
+        <text x="0" y="14" fill="#7d8590" font-size="12">algo_used</text>
+        <text x="0" y="34" fill="#c9d1d9" font-size="12">sm3</text>
+      </g>
+    </g>
+
+    <g transform="translate(20,200)">
+      <text x="0" y="14" fill="#7d8590" font-size="12">sm3_node_hash</text>
+      <text x="0" y="34" fill="#3fb950" font-size="13" font-family="ui-monospace,Menlo,monospace">7a3f9c1e0b2d4e5a8c7f1b3d6e9c0a2f4d8b1c5e7a9d2b4f0c6e8a3d1b9f5c2e</text>
+
+      <text x="0" y="62" fill="#7d8590" font-size="12">merkle_root_after</text>
+      <text x="0" y="82" fill="#3fb950" font-size="13" font-family="ui-monospace,Menlo,monospace">e2c4a8b1d7f3e6c9b0a4d8f1c5e7a9b3d0c2f4e6a8b1c5d7e9f3a0b2c4d6e8f1a</text>
+
+      <text x="900" y="62" fill="#7d8590" font-size="12">anchor (mock_tsa)</text>
+      <text x="900" y="82" fill="#3fb950" font-size="12">status=ok · policy_oid=1.2.3.4</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,705 @@
+{
+  "schema_version": "verdict_matrix/1",
+  "generated_at": "2026-06-30T04:53:38.873859+00:00",
+  "boundary_classes": [
+    "clear",
+    "blur",
+    "corner",
+    "copy"
+  ],
+  "rule_variants": [
+    "default",
+    "loose",
+    "strict"
+  ],
+  "fixture_counts": {
+    "clear": 50,
+    "blur": 50,
+    "corner": 50,
+    "copy": 50
+  },
+  "matrix": [
+    {
+      "boundary_class": "clear",
+      "rule_variant": "default",
+      "rule_version_id": "default-v1",
+      "tiff_path": "/Users/kamini/Desktop/RUN/Agent-CFRS/projects/round_007_20260630_050311/case-flip-live-warden/tests/fixtures/tiff_clear/tiff_clear_000.tif",
+      "scored": true,
+      "verdict": "warn",
+      "block_reshoot": false,
+      "dashboard_alert": true,
+      "scores": {
+        "blur_score": 61.723690032958984,
+        "corner_score": 13.397947548460662,
+        "skew_score": 0.08593033913840513,
+        "onnx_class_idx": 0
+      },
+      "skipped_reason": null,
+      "aggregated_score": 1,
+      "decisions": [
+        {
+          "metric": "blur",
+          "score": 61.723690032958984,
+          "decision": "warn",
+          "direction": "high_good",
+          "rule_version_id": "default-v1",
+          "reason": "blur score=61.7 in [warn_at 40.0, pass_at 70.0)",
+          "warnings": []
+        },
+        {
+          "metric": "corner",
+          "score": 13.397947548460662,
+          "decision": "warn",
+          "direction": "low_good",
+          "rule_version_id": "default-v1",
+          "reason": "corner score=13.4 in (pass_at 5.0, warn_at 15.0]",
+          "warnings": []
+        },
+        {
+          "metric": "skew",
+          "score": 0.08593033913840513,
+          "decision": "pass",
+          "direction": "low_good",
+          "rule_version_id": "default-v1",
+          "reason": "skew score=0.1 ≤ pass_at 5.0",
+          "warnings": []
+        },
+        {
+          "metric": "onnx_class",
+          "score": 0.0,
+          "decision": "pass",
+          "direction": "categorical",
+          "rule_version_id": "default-v1",
+          "reason": "onnx class=clear(idx=0) → pass",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "boundary_class": "clear",
+      "rule_variant": "loose",
+      "rule_version_id": "loose-v1",
+      "tiff_path": "/Users/kamini/Desktop/RUN/Agent-CFRS/projects/round_007_20260630_050311/case-flip-live-warden/tests/fixtures/tiff_clear/tiff_clear_000.tif",
+      "scored": true,
+      "verdict": "warn",
+      "block_reshoot": false,
+      "dashboard_alert": true,
+      "scores": {
+        "blur_score": 61.723690032958984,
+        "corner_score": 13.397947548460662,
+        "skew_score": 0.08593033913840513,
+        "onnx_class_idx": 0
+      },
+      "skipped_reason": null,
+      "aggregated_score": 1,
+      "decisions": [
+        {
+          "metric": "blur",
+          "score": 61.723690032958984,
+          "decision": "pass",
+          "direction": "high_good",
+          "rule_version_id": "loose-v1",
+          "reason": "blur score=61.7 ≥ pass_at 50.0",
+          "warnings": []
+        },
+        {
+          "metric": "corner",
+          "score": 13.397947548460662,
+          "decision": "warn",
+          "direction": "low_good",
+          "rule_version_id": "loose-v1",
+          "reason": "corner score=13.4 in (pass_at 10.0, warn_at 25.0]",
+          "warnings": []
+        },
+        {
+          "metric": "skew",
+          "score": 0.08593033913840513,
+          "decision": "pass",
+          "direction": "low_good",
+          "rule_version_id": "loose-v1",
+          "reason": "skew score=0.1 ≤ pass_at 10.0",
+          "warnings": []
+        },
+        {
+          "metric": "onnx_class",
+          "score": 0.0,
+          "decision": "pass",
+          "direction": "categorical",
+          "rule_version_id": "loose-v1",
+          "reason": "onnx class=clear(idx=0) → pass",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "boundary_class": "clear",
+      "rule_variant": "strict",
+      "rule_version_id": "strict-v1",
+      "tiff_path": "/Users/kamini/Desktop/RUN/Agent-CFRS/projects/round_007_20260630_050311/case-flip-live-warden/tests/fixtures/tiff_clear/tiff_clear_000.tif",
+      "scored": true,
+      "verdict": "fail",
+      "block_reshoot": true,
+      "dashboard_alert": true,
+      "scores": {
+        "blur_score": 61.723690032958984,
+        "corner_score": 13.397947548460662,
+        "skew_score": 0.08593033913840513,
+        "onnx_class_idx": 0
+      },
+      "skipped_reason": null,
+      "aggregated_score": 2,
+      "decisions": [
+        {
+          "metric": "blur",
+          "score": 61.723690032958984,
+          "decision": "warn",
+          "direction": "high_good",
+          "rule_version_id": "strict-v1",
+          "reason": "blur score=61.7 in [warn_at 60.0, pass_at 90.0)",
+          "warnings": []
+        },
+        {
+          "metric": "corner",
+          "score": 13.397947548460662,
+          "decision": "fail",
+          "direction": "low_good",
+          "rule_version_id": "strict-v1",
+          "reason": "corner score=13.4 > warn_at 5.0 → fail",
+          "warnings": []
+        },
+        {
+          "metric": "skew",
+          "score": 0.08593033913840513,
+          "decision": "pass",
+          "direction": "low_good",
+          "rule_version_id": "strict-v1",
+          "reason": "skew score=0.1 ≤ pass_at 1.0",
+          "warnings": []
+        },
+        {
+          "metric": "onnx_class",
+          "score": 0.0,
+          "decision": "pass",
+          "direction": "categorical",
+          "rule_version_id": "strict-v1",
+          "reason": "onnx class=clear(idx=0) → pass",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "boundary_class": "blur",
+      "rule_variant": "default",
+      "rule_version_id": "default-v1",
+      "tiff_path": "/Users/kamini/Desktop/RUN/Agent-CFRS/projects/round_007_20260630_050311/case-flip-live-warden/tests/fixtures/tiff_blur/tiff_blur_000.tif",
+      "scored": true,
+      "verdict": "fail",
+      "block_reshoot": true,
+      "dashboard_alert": true,
+      "scores": {
+        "blur_score": 20.769259558783638,
+        "corner_score": 13.318181818181818,
+        "skew_score": 0.0,
+        "onnx_class_idx": 0
+      },
+      "skipped_reason": null,
+      "aggregated_score": 2,
+      "decisions": [
+        {
+          "metric": "blur",
+          "score": 20.769259558783638,
+          "decision": "fail",
+          "direction": "high_good",
+          "rule_version_id": "default-v1",
+          "reason": "blur score=20.8 < warn_at 40.0 → fail",
+          "warnings": []
+        },
+        {
+          "metric": "corner",
+          "score": 13.318181818181818,
+          "decision": "warn",
+          "direction": "low_good",
+          "rule_version_id": "default-v1",
+          "reason": "corner score=13.3 in (pass_at 5.0, warn_at 15.0]",
+          "warnings": []
+        },
+        {
+          "metric": "skew",
+          "score": 0.0,
+          "decision": "pass",
+          "direction": "low_good",
+          "rule_version_id": "default-v1",
+          "reason": "skew score=0.0 ≤ pass_at 5.0",
+          "warnings": []
+        },
+        {
+          "metric": "onnx_class",
+          "score": 0.0,
+          "decision": "pass",
+          "direction": "categorical",
+          "rule_version_id": "default-v1",
+          "reason": "onnx class=clear(idx=0) → pass",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "boundary_class": "blur",
+      "rule_variant": "loose",
+      "rule_version_id": "loose-v1",
+      "tiff_path": "/Users/kamini/Desktop/RUN/Agent-CFRS/projects/round_007_20260630_050311/case-flip-live-warden/tests/fixtures/tiff_blur/tiff_blur_000.tif",
+      "scored": true,
+      "verdict": "fail",
+      "block_reshoot": true,
+      "dashboard_alert": true,
+      "scores": {
+        "blur_score": 20.769259558783638,
+        "corner_score": 13.318181818181818,
+        "skew_score": 0.0,
+        "onnx_class_idx": 0
+      },
+      "skipped_reason": null,
+      "aggregated_score": 2,
+      "decisions": [
+        {
+          "metric": "blur",
+          "score": 20.769259558783638,
+          "decision": "fail",
+          "direction": "high_good",
+          "rule_version_id": "loose-v1",
+          "reason": "blur score=20.8 < warn_at 25.0 → fail",
+          "warnings": []
+        },
+        {
+          "metric": "corner",
+          "score": 13.318181818181818,
+          "decision": "warn",
+          "direction": "low_good",
+          "rule_version_id": "loose-v1",
+          "reason": "corner score=13.3 in (pass_at 10.0, warn_at 25.0]",
+          "warnings": []
+        },
+        {
+          "metric": "skew",
+          "score": 0.0,
+          "decision": "pass",
+          "direction": "low_good",
+          "rule_version_id": "loose-v1",
+          "reason": "skew score=0.0 ≤ pass_at 10.0",
+          "warnings": []
+        },
+        {
+          "metric": "onnx_class",
+          "score": 0.0,
+          "decision": "pass",
+          "direction": "categorical",
+          "rule_version_id": "loose-v1",
+          "reason": "onnx class=clear(idx=0) → pass",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "boundary_class": "blur",
+      "rule_variant": "strict",
+      "rule_version_id": "strict-v1",
+      "tiff_path": "/Users/kamini/Desktop/RUN/Agent-CFRS/projects/round_007_20260630_050311/case-flip-live-warden/tests/fixtures/tiff_blur/tiff_blur_000.tif",
+      "scored": true,
+      "verdict": "fail",
+      "block_reshoot": true,
+      "dashboard_alert": true,
+      "scores": {
+        "blur_score": 20.769259558783638,
+        "corner_score": 13.318181818181818,
+        "skew_score": 0.0,
+        "onnx_class_idx": 0
+      },
+      "skipped_reason": null,
+      "aggregated_score": 2,
+      "decisions": [
+        {
+          "metric": "blur",
+          "score": 20.769259558783638,
+          "decision": "fail",
+          "direction": "high_good",
+          "rule_version_id": "strict-v1",
+          "reason": "blur score=20.8 < warn_at 60.0 → fail",
+          "warnings": []
+        },
+        {
+          "metric": "corner",
+          "score": 13.318181818181818,
+          "decision": "fail",
+          "direction": "low_good",
+          "rule_version_id": "strict-v1",
+          "reason": "corner score=13.3 > warn_at 5.0 → fail",
+          "warnings": []
+        },
+        {
+          "metric": "skew",
+          "score": 0.0,
+          "decision": "pass",
+          "direction": "low_good",
+          "rule_version_id": "strict-v1",
+          "reason": "skew score=0.0 ≤ pass_at 1.0",
+          "warnings": []
+        },
+        {
+          "metric": "onnx_class",
+          "score": 0.0,
+          "decision": "pass",
+          "direction": "categorical",
+          "rule_version_id": "strict-v1",
+          "reason": "onnx class=clear(idx=0) → pass",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "boundary_class": "corner",
+      "rule_variant": "default",
+      "rule_version_id": "default-v1",
+      "tiff_path": "/Users/kamini/Desktop/RUN/Agent-CFRS/projects/round_007_20260630_050311/case-flip-live-warden/tests/fixtures/tiff_corner/tiff_corner_000.tif",
+      "scored": true,
+      "verdict": "warn",
+      "block_reshoot": false,
+      "dashboard_alert": true,
+      "scores": {
+        "blur_score": 73.61499659220378,
+        "corner_score": 13.403041825095057,
+        "skew_score": 0.2862595419847328,
+        "onnx_class_idx": 0
+      },
+      "skipped_reason": null,
+      "aggregated_score": 1,
+      "decisions": [
+        {
+          "metric": "blur",
+          "score": 73.61499659220378,
+          "decision": "pass",
+          "direction": "high_good",
+          "rule_version_id": "default-v1",
+          "reason": "blur score=73.6 ≥ pass_at 70.0",
+          "warnings": []
+        },
+        {
+          "metric": "corner",
+          "score": 13.403041825095057,
+          "decision": "warn",
+          "direction": "low_good",
+          "rule_version_id": "default-v1",
+          "reason": "corner score=13.4 in (pass_at 5.0, warn_at 15.0]",
+          "warnings": []
+        },
+        {
+          "metric": "skew",
+          "score": 0.2862595419847328,
+          "decision": "pass",
+          "direction": "low_good",
+          "rule_version_id": "default-v1",
+          "reason": "skew score=0.3 ≤ pass_at 5.0",
+          "warnings": []
+        },
+        {
+          "metric": "onnx_class",
+          "score": 0.0,
+          "decision": "pass",
+          "direction": "categorical",
+          "rule_version_id": "default-v1",
+          "reason": "onnx class=clear(idx=0) → pass",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "boundary_class": "corner",
+      "rule_variant": "loose",
+      "rule_version_id": "loose-v1",
+      "tiff_path": "/Users/kamini/Desktop/RUN/Agent-CFRS/projects/round_007_20260630_050311/case-flip-live-warden/tests/fixtures/tiff_corner/tiff_corner_000.tif",
+      "scored": true,
+      "verdict": "warn",
+      "block_reshoot": false,
+      "dashboard_alert": true,
+      "scores": {
+        "blur_score": 73.61499659220378,
+        "corner_score": 13.403041825095057,
+        "skew_score": 0.2862595419847328,
+        "onnx_class_idx": 0
+      },
+      "skipped_reason": null,
+      "aggregated_score": 1,
+      "decisions": [
+        {
+          "metric": "blur",
+          "score": 73.61499659220378,
+          "decision": "pass",
+          "direction": "high_good",
+          "rule_version_id": "loose-v1",
+          "reason": "blur score=73.6 ≥ pass_at 50.0",
+          "warnings": []
+        },
+        {
+          "metric": "corner",
+          "score": 13.403041825095057,
+          "decision": "warn",
+          "direction": "low_good",
+          "rule_version_id": "loose-v1",
+          "reason": "corner score=13.4 in (pass_at 10.0, warn_at 25.0]",
+          "warnings": []
+        },
+        {
+          "metric": "skew",
+          "score": 0.2862595419847328,
+          "decision": "pass",
+          "direction": "low_good",
+          "rule_version_id": "loose-v1",
+          "reason": "skew score=0.3 ≤ pass_at 10.0",
+          "warnings": []
+        },
+        {
+          "metric": "onnx_class",
+          "score": 0.0,
+          "decision": "pass",
+          "direction": "categorical",
+          "rule_version_id": "loose-v1",
+          "reason": "onnx class=clear(idx=0) → pass",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "boundary_class": "corner",
+      "rule_variant": "strict",
+      "rule_version_id": "strict-v1",
+      "tiff_path": "/Users/kamini/Desktop/RUN/Agent-CFRS/projects/round_007_20260630_050311/case-flip-live-warden/tests/fixtures/tiff_corner/tiff_corner_000.tif",
+      "scored": true,
+      "verdict": "fail",
+      "block_reshoot": true,
+      "dashboard_alert": true,
+      "scores": {
+        "blur_score": 73.61499659220378,
+        "corner_score": 13.403041825095057,
+        "skew_score": 0.2862595419847328,
+        "onnx_class_idx": 0
+      },
+      "skipped_reason": null,
+      "aggregated_score": 2,
+      "decisions": [
+        {
+          "metric": "blur",
+          "score": 73.61499659220378,
+          "decision": "warn",
+          "direction": "high_good",
+          "rule_version_id": "strict-v1",
+          "reason": "blur score=73.6 in [warn_at 60.0, pass_at 90.0)",
+          "warnings": []
+        },
+        {
+          "metric": "corner",
+          "score": 13.403041825095057,
+          "decision": "fail",
+          "direction": "low_good",
+          "rule_version_id": "strict-v1",
+          "reason": "corner score=13.4 > warn_at 5.0 → fail",
+          "warnings": []
+        },
+        {
+          "metric": "skew",
+          "score": 0.2862595419847328,
+          "decision": "pass",
+          "direction": "low_good",
+          "rule_version_id": "strict-v1",
+          "reason": "skew score=0.3 ≤ pass_at 1.0",
+          "warnings": []
+        },
+        {
+          "metric": "onnx_class",
+          "score": 0.0,
+          "decision": "pass",
+          "direction": "categorical",
+          "rule_version_id": "strict-v1",
+          "reason": "onnx class=clear(idx=0) → pass",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "boundary_class": "copy",
+      "rule_variant": "default",
+      "rule_version_id": "default-v1",
+      "tiff_path": "/Users/kamini/Desktop/RUN/Agent-CFRS/projects/round_007_20260630_050311/case-flip-live-warden/tests/fixtures/tiff_copy/tiff_copy_000.tif",
+      "scored": true,
+      "verdict": "warn",
+      "block_reshoot": false,
+      "dashboard_alert": true,
+      "scores": {
+        "blur_score": 50.87335628933377,
+        "corner_score": 0.16129032258064516,
+        "skew_score": 0.5363272311212816,
+        "onnx_class_idx": 0
+      },
+      "skipped_reason": null,
+      "aggregated_score": 1,
+      "decisions": [
+        {
+          "metric": "blur",
+          "score": 50.87335628933377,
+          "decision": "warn",
+          "direction": "high_good",
+          "rule_version_id": "default-v1",
+          "reason": "blur score=50.9 in [warn_at 40.0, pass_at 70.0)",
+          "warnings": []
+        },
+        {
+          "metric": "corner",
+          "score": 0.16129032258064516,
+          "decision": "pass",
+          "direction": "low_good",
+          "rule_version_id": "default-v1",
+          "reason": "corner score=0.2 ≤ pass_at 5.0",
+          "warnings": []
+        },
+        {
+          "metric": "skew",
+          "score": 0.5363272311212816,
+          "decision": "pass",
+          "direction": "low_good",
+          "rule_version_id": "default-v1",
+          "reason": "skew score=0.5 ≤ pass_at 5.0",
+          "warnings": []
+        },
+        {
+          "metric": "onnx_class",
+          "score": 0.0,
+          "decision": "pass",
+          "direction": "categorical",
+          "rule_version_id": "default-v1",
+          "reason": "onnx class=clear(idx=0) → pass",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "boundary_class": "copy",
+      "rule_variant": "loose",
+      "rule_version_id": "loose-v1",
+      "tiff_path": "/Users/kamini/Desktop/RUN/Agent-CFRS/projects/round_007_20260630_050311/case-flip-live-warden/tests/fixtures/tiff_copy/tiff_copy_000.tif",
+      "scored": true,
+      "verdict": "pass",
+      "block_reshoot": false,
+      "dashboard_alert": false,
+      "scores": {
+        "blur_score": 50.87335628933377,
+        "corner_score": 0.16129032258064516,
+        "skew_score": 0.5363272311212816,
+        "onnx_class_idx": 0
+      },
+      "skipped_reason": null,
+      "aggregated_score": 0,
+      "decisions": [
+        {
+          "metric": "blur",
+          "score": 50.87335628933377,
+          "decision": "pass",
+          "direction": "high_good",
+          "rule_version_id": "loose-v1",
+          "reason": "blur score=50.9 ≥ pass_at 50.0",
+          "warnings": []
+        },
+        {
+          "metric": "corner",
+          "score": 0.16129032258064516,
+          "decision": "pass",
+          "direction": "low_good",
+          "rule_version_id": "loose-v1",
+          "reason": "corner score=0.2 ≤ pass_at 10.0",
+          "warnings": []
+        },
+        {
+          "metric": "skew",
+          "score": 0.5363272311212816,
+          "decision": "pass",
+          "direction": "low_good",
+          "rule_version_id": "loose-v1",
+          "reason": "skew score=0.5 ≤ pass_at 10.0",
+          "warnings": []
+        },
+        {
+          "metric": "onnx_class",
+          "score": 0.0,
+          "decision": "pass",
+          "direction": "categorical",
+          "rule_version_id": "loose-v1",
+          "reason": "onnx class=clear(idx=0) → pass",
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "boundary_class": "copy",
+      "rule_variant": "strict",
+      "rule_version_id": "strict-v1",
+      "tiff_path": "/Users/kamini/Desktop/RUN/Agent-CFRS/projects/round_007_20260630_050311/case-flip-live-warden/tests/fixtures/tiff_copy/tiff_copy_000.tif",
+      "scored": true,
+      "verdict": "fail",
+      "block_reshoot": true,
+      "dashboard_alert": true,
+      "scores": {
+        "blur_score": 50.87335628933377,
+        "corner_score": 0.16129032258064516,
+        "skew_score": 0.5363272311212816,
+        "onnx_class_idx": 0
+      },
+      "skipped_reason": null,
+      "aggregated_score": 2,
+      "decisions": [
+        {
+          "metric": "blur",
+          "score": 50.87335628933377,
+          "decision": "fail",
+          "direction": "high_good",
+          "rule_version_id": "strict-v1",
+          "reason": "blur score=50.9 < warn_at 60.0 → fail",
+          "warnings": []
+        },
+        {
+          "metric": "corner",
+          "score": 0.16129032258064516,
+          "decision": "pass",
+          "direction": "low_good",
+          "rule_version_id": "strict-v1",
+          "reason": "corner score=0.2 ≤ pass_at 1.0",
+          "warnings": []
+        },
+        {
+          "metric": "skew",
+          "score": 0.5363272311212816,
+          "decision": "pass",
+          "direction": "low_good",
+          "rule_version_id": "strict-v1",
+          "reason": "skew score=0.5 ≤ pass_at 1.0",
+          "warnings": []
+        },
+        {
+          "metric": "onnx_class",
+          "score": 0.0,
+          "decision": "pass",
+          "direction": "categorical",
+          "rule_version_id": "strict-v1",
+          "reason": "onnx class=clear(idx=0) → pass",
+          "warnings": []
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_combinations": 12,
+    "verdict_distribution": {
+      "pass": 1,
+      "warn": 5,
+      "fail": 6,
+      "unknown": 0,
+      "skipped": 0
+    }
+  }
+}

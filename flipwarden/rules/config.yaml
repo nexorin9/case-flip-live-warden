@@ -1,0 +1,71 @@
+# flipwarden · 翻拍质控阈值规则（出厂默认）
+# ────────────────────────────────────────────────────────────────
+# 由 flipwarden/quality/verdict.py 加载；task 12/35 会深化为：
+#   - 字段类型校验（threshold ∈ [0, 100]、direction ∈ {"high_good","low_good","categorical"}）
+#   - Git-like 字段级 diff
+#   - 双签核事件（信息科 A + 信息科 B 工号 + 时间戳 + 备注）
+#   - 错误配置启动时报错而非 silent fallback
+#
+# 当前 task 8 版本：最小可用，缺字段时 fallback 到 DEFAULT_RULES。
+# ────────────────────────────────────────────────────────────────
+
+rule_version_id: "default-v1"
+rule_description: "出厂默认阈值；信息科可基于飞检口径调整；task 12/35 将接 rules/signoff 双签核"
+
+# 字段语义：
+#   direction=high_good : score 越大越好（pass_at 是下界；warn_at 是下界次档）
+#   direction=low_good  : score 越小越好（pass_at 是上界；warn_at 是上界次档）
+#   direction=categorical : 5 类硬规则，pass_at/warn_at/fail_at 不使用
+#
+# 三档阈值映射：
+#   high_good:  score ≥ pass_at   → pass
+#               warn_at ≤ score < pass_at → warn
+#               score < warn_at    → fail
+#   low_good :  score ≤ pass_at   → pass
+#               pass_at < score ≤ warn_at → warn
+#               score > warn_at    → fail
+#   categorical: idx=0 (clear) → pass；idx ∈ {1,2,3,4} → fail（硬约束）
+
+thresholds:
+  blur:
+    direction: high_good
+    pass_at: 70.0      # quality_score_blur ≥ 70 → pass（清晰）
+    warn_at: 40.0      # 40 ≤ score < 70 → warn（灰度报警）
+    fail_at: 40.0      # score < 40 → fail（强制重新翻拍）
+    weight: 1.0
+
+  corner:
+    direction: low_good
+    pass_at: 5.0       # 缺角比例 ≤ 5% → pass
+    warn_at: 15.0      # 缺角比例 ≤ 15% → warn
+    fail_at: 15.0      # 缺角比例 > 15% → fail
+    weight: 1.0
+
+  skew:
+    direction: low_good
+    pass_at: 5.0       # 错位角 ≤ 5° → pass
+    warn_at: 15.0      # 错位角 ≤ 15° → warn
+    fail_at: 15.0      # 错位角 > 15° → fail
+    weight: 1.0
+
+  onnx_class:
+    direction: categorical
+    pass_at: null
+    warn_at: null
+    fail_at: null
+    weight: 1.5        # 分类器决策比单一标量更具判别力，权重略高
+    fail_labels: [1, 2, 3, 4]  # 非 clear 一律 fail；copy(复印痕迹)永远 fail
+
+# 设备指纹模板（task 18 会从 preprocess/meta 写入 TIFF 自定义 tag）
+device_fingerprint_template:
+  required_fields: [operator_id, device_fingerprint, captured_at]
+  tag_range: [65000, 65003]
+
+# ONNX 模型路径（task 7 默认 mock；信息科训练后可改此路径走真实模型）
+onnx_model_path: "rules/mock_mobilenetv3_small.onnx"
+
+# ledger 留痕引用（task 11/33 落账时使用）
+ledger:
+  sm3_algo: "sm3"
+  sha256_baseline_algo: "sha256"  # 国际兼容 baseline（task 10）
+  anchor_backend: "mock"  # 'mock' / 'worm' / 'rfc3161' / 'judicial' — 均为本地实现

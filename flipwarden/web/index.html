@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>case-flip-live-warden · 极简大屏</title>
+  <!--
+    极简大屏（task 13）：
+    - Vue3 CDN（无构建步骤，离线可跑）
+    - 仅本地回环（FastAPI 在 127.0.0.1:7788）
+    - 红黄绿反馈 + 时间线 + 缺陷分布柱状图 + 阈值版本号
+  -->
+  <script src="static/vue.global.prod.js"></script>
+  <style>
+    :root {
+      --bg: #0e1117;
+      --panel: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --pass: #2ea043;
+      --warn: #d29922;
+      --fail: #cf222e;
+      --unknown: #6e7681;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 {
+      font-size: 16px;
+      margin: 0;
+      font-weight: 600;
+    }
+    header .meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    main {
+      padding: 16px 24px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      flex: 1;
+      min-width: 280px;
+    }
+    .panel h2 {
+      font-size: 13px;
+      margin: 0 0 12px 0;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 12px;
+    }
+    .stat {
+      text-align: center;
+      padding: 8px;
+      background: #0d1117;
+      border-radius: 6px;
+    }
+    .stat .num {
+      font-size: 28px;
+      font-weight: 700;
+      display: block;
+    }
+    .stat .label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .feed {
+      max-height: 380px;
+      overflow-y: auto;
+    }
+    .feed-item {
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+      margin-bottom: 4px;
+      background: #0d1117;
+      border-radius: 4px;
+      border-left: 4px solid var(--unknown);
+      font-size: 12px;
+    }
+    .feed-item.pass { border-left-color: var(--pass); }
+    .feed-item.warn { border-left-color: var(--warn); }
+    .feed-item.fail { border-left-color: var(--fail); }
+    .feed-item.unknown { border-left-color: var(--unknown); }
+    .feed-item .ts {
+      color: var(--muted);
+      margin-right: 12px;
+      min-width: 140px;
+      font-family: ui-monospace, "SF Mono", monospace;
+    }
+    .feed-item .verdict {
+      font-weight: 700;
+      margin-right: 12px;
+      min-width: 48px;
+      text-transform: uppercase;
+    }
+    .feed-item .verdict.pass { color: var(--pass); }
+    .feed-item .verdict.warn { color: var(--warn); }
+    .feed-item .verdict.fail { color: var(--fail); }
+    .feed-item .verdict.unknown { color: var(--unknown); }
+    .feed-item .scores {
+      color: var(--muted);
+      font-family: ui-monospace, "SF Mono", monospace;
+    }
+    .histogram {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .hist-row {
+      display: flex;
+      align-items: center;
+      font-size: 12px;
+    }
+    .hist-row .name {
+      width: 90px;
+      color: var(--muted);
+    }
+    .hist-row .bar {
+      flex: 1;
+      height: 18px;
+      background: var(--unknown);
+      border-radius: 3px;
+      margin-right: 8px;
+    }
+    .hist-row .bar.pass { background: var(--pass); }
+    .hist-row .bar.warn { background: var(--warn); }
+    .hist-row .bar.fail { background: var(--fail); }
+    .hist-row .count {
+      font-family: ui-monospace, "SF Mono", monospace;
+      min-width: 32px;
+      text-align: right;
+    }
+    .footer {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 8px 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: #21262d;
+      font-size: 11px;
+      color: var(--text);
+      font-family: ui-monospace, "SF Mono", monospace;
+    }
+    .ok-banner {
+      background: var(--pass);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .err-banner {
+      background: var(--fail);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .loading {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .err {
+      color: var(--fail);
+      font-size: 12px;
+      padding: 8px;
+      background: #2d0a0a;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div>
+        <h1>case-flip-live-warden · 极简大屏</h1>
+        <div class="meta">127.0.0.1:7788 · 仅本机回环 · 零外网</div>
+      </div>
+      <div>
+        <span class="pill" v-if="ready">rule: {{ ready.checks.rule_version_id }}</span>
+        <span class="pill" v-if="ready">onnx: {{ ready.checks.onnx_kind }}</span>
+        <span class="pill" v-if="ready">anchor: {{ ready.checks.anchor_name }}</span>
+        <span class="ok-banner" v-if="ready && ready.ok">READY</span>
+        <span class="err-banner" v-else-if="ready && !ready.ok">DEGRADED</span>
+      </div>
+    </header>
+
+    <main>
+      <div v-if="error" class="err">⚠ {{ error }}</div>
+
+      <div class="row">
+        <div class="panel">
+          <h2>实时统计</h2>
+          <div class="stat-grid">
+            <div class="stat">
+              <span class="num" style="color: var(--pass)">{{ stats.pass }}</span>
+              <span class="label">pass</span>
+            </div>
+            <div class="stat">
+              <span class="num" style="color: var(--warn)">{{ stats.warn }}</span>
+              <span class="label">warn</span>
+            </div>
+            <div class="stat">
+              <span class="num" style="color: var(--fail)">{{ stats.fail }}</span>
+              <span class="label">fail</span>
+            </div>
+            <div class="stat">
+              <span class="num" style="color: var(--unknown)">{{ stats.unknown }}</span>
+              <span class="label">unknown</span>
+            </div>
+            <div class="stat">
+              <span class="num">{{ stats.total }}</span>
+              <span class="label">total</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>最近时间线（最近 20 张翻拍）</h2>
+          <div class="feed">
+            <div v-if="!timeline.length" class="loading">尚无翻拍记录</div>
+            <div
+              v-for="item in timeline"
+              :key="item.node_id"
+              class="feed-item"
+              :class="item.verdict"
+            >
+              <span class="ts">{{ item.captured_at }}</span>
+              <span class="verdict" :class="item.verdict">{{ item.verdict }}</span>
+              <span class="scores">
+                blur={{ formatScore(item.quality_score_blur) }}
+                corner={{ formatScore(item.quality_score_corner) }}
+                skew={{ formatScore(item.quality_score_skew) }}
+                onnx={{ formatOnnx(item.onnx_class_idx) }}
+              </span>
+              <span class="ts" style="margin-left:auto">{{ item.sm3_node_hash.slice(0, 12) }}…</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="panel">
+          <h2>缺陷分布柱状图（5 类 ONNX 分类）</h2>
+          <div class="histogram">
+            <div v-for="row in defectDist" :key="row.name" class="hist-row">
+              <span class="name">{{ row.name }}</span>
+              <span class="bar" :style="{ width: row.width + '%', background: row.color }"></span>
+              <span class="count">{{ row.count }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>最近一次翻拍详情</h2>
+          <div v-if="latest" style="font-size:12px;line-height:1.6">
+            <div><strong>node_id:</strong> <span class="pill">{{ latest.node_id }}</span></div>
+            <div><strong>verdict:</strong>
+              <span class="verdict" :class="latest.verdict" style="font-weight:700;text-transform:uppercase">{{ latest.verdict }}</span>
+              <span v-if="latest.block_reshoot" class="err-banner" style="margin-left:6px">强制重拍</span>
+              <span v-else-if="latest.dashboard_alert" style="color:var(--warn);margin-left:6px">⚠ 大屏告警</span>
+            </div>
+            <div><strong>rule_version_id:</strong> <span class="pill">{{ latest.rule_version_id }}</span></div>
+            <div><strong>sm3_node_hash:</strong> <span class="pill">{{ latest.sm3_node_hash.slice(0, 24) }}…</span></div>
+            <div><strong>algo_used:</strong> <span class="pill">{{ latest.algo_used }}</span></div>
+            <div><strong>scores:</strong>
+              <span class="pill">blur={{ formatScore(latest.quality_score_blur) }}</span>
+              <span class="pill">corner={{ formatScore(latest.quality_score_corner) }}</span>
+              <span class="pill">skew={{ formatScore(latest.quality_score_skew) }}</span>
+              <span class="pill">onnx={{ formatOnnx(latest.onnx_class_idx) }}</span>
+            </div>
+            <div><strong>anchor:</strong>
+              <span class="pill">{{ latest.anchor?.backend }}</span>
+              <span class="pill">{{ latest.anchor?.status }}</span>
+            </div>
+            <div><strong>elapsed_ms:</strong> {{ latest.elapsed_ms }}</div>
+            <div><strong>captured_at:</strong> {{ latest.captured_at }}</div>
+            <div v-if="latest.warnings && latest.warnings.length"><strong>warnings:</strong>
+              <span v-for="w in latest.warnings" :key="w" class="pill" style="margin-right:4px">{{ w }}</span>
+            </div>
+          </div>
+          <div v-else class="loading">尚无最近翻拍</div>
+        </div>
+      </div>
+    </main>
+
+    <div class="footer">
+      auto-refresh every {{ refreshSec }}s · powered by FastAPI + Vue3 CDN · 离线可跑
+    </div>
+  </div>
+
+  <script src="static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "_schema": "flipwarden.blur_thresholds/v1",
+  "_written_by": "flipwarden.quality.blur.calibrate_blur_threshold",
+  "fixtures_dir": "tests/fixtures",
+  "per_class": 5,
+  "summary": {
+    "clear": {
+      "brisque": {
+        "count": 5,
+        "p50": 25.99041748046875,
+        "p95": 46.316882324218746,
+        "max": 47.31561279296875,
+        "min": 17.50360107421875
+      },
+      "piqe": {
+        "count": 5,
+        "p50": 82.23042297363281,
+        "p95": 87.82876434326172,
+        "max": 88.92203521728516,
+        "min": 72.88658905029297
+      }
+    },
+    "blur": {
+      "brisque": {
+        "count": 5,
+        "p50": 64.75799560546875,
+        "p95": 76.36209716796874,
+        "max": 79.19940185546875,
+        "min": 39.24725341796875
+      },
+      "piqe": {
+        "count": 5,
+        "p50": 74.33309936523438,
+        "p95": 86.17665557861328,
+        "max": 89.00379180908203,
+        "min": 72.71969604492188
+      }
+    }
+  },
+  "brisque_thresholds": {
+    "pass_at_raw": 50.0,
+    "warn_at_raw": 64.75799560546875,
+    "fail_at_raw": 76.36209716796874
+  },
+  "piqe_thresholds": {
+    "pass_at_raw": 45.0,
+    "warn_at_raw": 70.0,
+    "fail_at_raw": 86.17665557861328
+  },
+  "default_brisque_thresholds": {
+    "pass_at_raw": 30.0,
+    "warn_at_raw": 50.0,
+    "fail_at_raw": 80.0
+  },
+  "default_piqe_thresholds": {
+    "pass_at_raw": 30.0,
+    "warn_at_raw": 55.0,
+    "fail_at_raw": 90.0
+  }
+}

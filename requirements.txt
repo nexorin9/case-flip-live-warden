@@ -1,0 +1,29 @@
+# Phase 4 · task 3 起按模块追加
+# 最小集：API + 图像 + 数值 + 测试
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.27,<1.0
+pydantic>=2.6,<3.0
+Pillow>=10.2,<12.0
+numpy>=1.26,<3.0
+# task 3：去阴影 + 文本方向估计（投影法 / Hough）
+opencv-python-headless>=4.8,<5.0
+# task 3：超大 TIFF fallback（pyvips 是可选；HAS_PYVIPS 检测）
+pyvips>=2.2,<4.0 ; python_version >= "3.10"
+# task 4：静态目录 inotify/FSEvents 加速（polling 仍为主路径回退）
+watchdog>=4.0,<7.0 ; sys_platform != "darwin" or python_version >= "3.10"
+# task 5：BRISQUE（piq）+ PIQE（pyiqa）+ torch (CPU)
+torch>=2.1,<3.0 ; sys_platform == "darwin" or python_version >= "3.10"
+piq>=0.8,<0.9
+pyiqa>=0.1.15,<0.2
+# task 7：ONNX MobileNetV3-Small 5 类分类器（CPU 推理；onnx 仅生成阶段用）
+onnxruntime>=1.17,<2.0 ; sys_platform == "darwin" or python_version >= "3.10"
+onnx>=1.14,<2.0
+# task 8：verdict 聚合层读 rules/config.yaml（task 12/35/36/37 沿用）
+PyYAML>=6.0,<7.0
+# task 10：SM3 单节点哈希（国产合规主路径）；SHA-256 baseline 用 stdlib hashlib
+gmssl>=2.2,<3.0 ; sys_platform == "darwin" or python_version >= "3.10"
+# task 14：离线审计导出包 PDF 报告生成（reportlab）
+reportlab>=4.0,<6.0
+
+# dev / test
+-r requirements-dev.txt

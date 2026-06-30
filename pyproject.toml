@@ -1,0 +1,85 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "case-flip-live-warden"
+version = "0.1.0"
+description = "病案翻拍现场实时留痕与质控盒（本地边缘盒）"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+  { name = "ChaosForge", email = "[email protected]" },
+]
+keywords = [
+  "hospital",
+  "case-archive",
+  "medical-imaging",
+  "edge-ai",
+  "merkle",
+  "SM3",
+  "DRG",
+  "audit-trail",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Healthcare Industry",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+
+# Phase 3c 起按模块在后续任务中逐步追加依赖。
+# 当前已声明：fastapi / pillow / numpy / opencv-python-headless (task 3) /
+#            watchdog (task 4) / torch + piq + pyiqa (task 5) /
+#            onnxruntime + onnx (task 7)。
+# 后续任务会继续追加：gmssl (task 30) / PyYAML (task 35) /
+# fastapi multipart (task 13) / reportlab (task 14) / pyvips 真实安装 (task 3 已留接口)。
+dependencies = [
+  "fastapi>=0.110,<1.0",
+  "uvicorn[standard]>=0.27,<1.0",
+  "pydantic>=2.6,<3.0",
+  "Pillow>=10.2,<12.0",
+  "numpy>=1.26,<3.0",
+  "opencv-python-headless>=4.8,<5.0",
+  "watchdog>=4.0,<7.0",
+  "torch>=2.1,<3.0",
+  "piq>=0.8,<0.9",
+  "pyiqa>=0.1.15,<0.2",
+  "onnxruntime>=1.17,<2.0",
+  "onnx>=1.14,<2.0",
+  # task 8：verdict 聚合层读 rules/config.yaml；task 12/35/36/37 沿用
+  "PyYAML>=6.0,<7.0",
+  # task 10：SM3 单节点哈希（国产合规主路径）；SHA-256 baseline 用 stdlib hashlib
+  "gmssl>=2.2,<3.0",
+  # task 14：离线审计导出包 PDF 报告生成（reportlab）
+  "reportlab>=4.0,<6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0,<9.0",
+  "pytest-cov>=4.1,<6.0",
+  "requests>=2.31,<3.0",
+]
+
+[project.scripts]
+# 后续任务会按 CLI 添加：flipwarden eval / flipwarden ledger list / flipwarden rules show / ...
+flipwarden = "flipwarden.__main__:main"
+
+[project.urls]
+"Source" = "https://github.com/local/case-flip-live-warden"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["flipwarden*"]
+exclude = ["tests*", "scripts*"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra -q --strict-markers"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]

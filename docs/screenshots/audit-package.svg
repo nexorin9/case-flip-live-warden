@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <title>case-flip-live-warden · 审计导出包截图</title>
+  <desc>飞检/司法取证交付物：JSON-LD 元数据 + PDF 摘要 + ZIP 自校验包结构</desc>
+
+  <rect width="1280" height="800" fill="#f5f7fa"/>
+
+  <!-- 顶部 -->
+  <rect x="0" y="0" width="1280" height="64" fill="#1f4e79"/>
+  <text x="24" y="40" fill="#ffffff" font-size="20" font-weight="700">审计导出包 · audit-20260630-112218.zip</text>
+  <text x="900" y="40" fill="#cfe2f3" font-size="13">生成时间 2026-06-30 11:22:18 · 数据所在科室：病案室</text>
+
+  <!-- 三栏概览 -->
+  <g transform="translate(24,96)">
+    <rect width="408" height="160" rx="8" fill="#ffffff" stroke="#cccccc"/>
+    <text x="20" y="32" fill="#7d8590" font-size="13">Merkle 根（批次末节点）</text>
+    <text x="20" y="60" fill="#0e1521" font-size="15" font-family="ui-monospace,Menlo,monospace">e2c4a8b1d7f3e6c9b0a4d8f1c5e7a9b3</text>
+    <text x="20" y="80" fill="#0e1521" font-size="15" font-family="ui-monospace,Menlo,monospace">d0c2f4e6a8b1c5d7e9f3a0b2c4d6e8f1a</text>
+    <text x="20" y="116" fill="#7d8590" font-size="13">SM3 · 256 张节点 · 锚定后端：mock_tsa</text>
+    <text x="20" y="138" fill="#3fb950" font-size="13" font-weight="700">自校验：PASS</text>
+
+    <g transform="translate(424,0)">
+      <rect width="408" height="160" rx="8" fill="#ffffff" stroke="#cccccc"/>
+      <text x="20" y="32" fill="#7d8590" font-size="13">规则版本</text>
+      <text x="20" y="60" fill="#0e1521" font-size="16" font-weight="700">default-v1</text>
+      <text x="20" y="92" fill="#7d8590" font-size="13">签核事件：v1 → v1（首版）· ic-A &amp; ic-B · 2026-06-29</text>
+      <text x="20" y="116" fill="#7d8590" font-size="13">阈值：blur pass≥70 / warn≥50 / fail&lt;50</text>
+      <text x="20" y="138" fill="#7d8590" font-size="13">ONNX 模型：mock_mobilenetv3_small.onnx</text>
+    </g>
+
+    <g transform="translate(848,0)">
+      <rect width="408" height="160" rx="8" fill="#ffffff" stroke="#cccccc"/>
+      <text x="20" y="32" fill="#7d8590" font-size="13">批次统计</text>
+      <text x="20" y="60" fill="#3fb950" font-size="22" font-weight="700">pass 198</text>
+      <text x="220" y="60" fill="#d29922" font-size="22" font-weight="700">warn 47</text>
+      <text x="20" y="92" fill="#f85149" font-size="22" font-weight="700">fail 11</text>
+      <text x="120" y="92" fill="#7d8590" font-size="22" font-weight="700">unknown 0</text>
+      <text x="20" y="124" fill="#7d8590" font-size="13">唯一操作员：13 人 · 唯一设备：8 台</text>
+      <text x="20" y="146" fill="#7d8590" font-size="13">时间跨度：2026-06-29 08:00 → 06-30 11:22</text>
+    </g>
+  </g>
+
+  <!-- ZIP 内容树 -->
+  <g transform="translate(24,280)">
+    <rect width="620" height="496" rx="8" fill="#ffffff" stroke="#cccccc"/>
+    <text x="20" y="32" fill="#0e1521" font-size="16" font-weight="700">audit-20260630-112218.zip · 文件清单</text>
+
+    <!-- 文件树 -->
+    <g font-family="ui-monospace,Menlo,monospace" font-size="13">
+      <text x="20" y="64" fill="#0e1521">audit-20260630-112218.zip</text>
+      <text x="20" y="86" fill="#0e1521">├── audit.jsonld</text>
+      <text x="20" y="106" fill="#7d8590">│   12 KB · @context = W3C JSON-LD 1.1 · Merkle 根 + 节点清单 + 规则版本</text>
+      <text x="20" y="128" fill="#0e1521">├── audit.pdf</text>
+      <text x="20" y="148" fill="#7d8590">│   96 KB · 批次统计 + 大小摘要 + Merkle 根 + 签核事件摘要</text>
+      <text x="20" y="170" fill="#0e1521">├── manifest.json</text>
+      <text x="20" y="190" fill="#7d8590">│   1.2 KB · 文件清单 + SHA-256 校验和 + 生成工具版本</text>
+      <text x="20" y="212" fill="#0e1521">├── verify_chain.py</text>
+      <text x="20" y="232" fill="#7d8590">│   8 KB · 离线自校验脚本（无需安装依赖，stdlib only）</text>
+      <text x="20" y="254" fill="#0e1521">├── nodes/</text>
+      <text x="20" y="274" fill="#7d8590">│   ├── 2026-06-29/</text>
+      <text x="20" y="294" fill="#7d8590">│   │   ├── node-20260629-080034.json  (384 B)</text>
+      <text x="20" y="314" fill="#7d8590">│   │   ├── node-20260629-080121.json  (376 B)</text>
+      <text x="20" y="334" fill="#7d8590">│   │   └── …（共 142 个节点 JSON）</text>
+      <text x="20" y="354" fill="#7d8590">│   └── 2026-06-30/</text>
+      <text x="20" y="374" fill="#7d8590">│       ├── node-20260630-080102.json  (392 B)</text>
+      <text x="20" y="394" fill="#7d8590">│       └── …（共 114 个节点 JSON）</text>
+      <text x="20" y="416" fill="#0e1521">├── batches/</text>
+      <text x="20" y="436" fill="#7d8590">│   └── 2026-06-30/</text>
+      <text x="20" y="456" fill="#7d8590">│       └── batch-20260630-112218.json  (256 B · 含 merkle_root + algo)</text>
+      <text x="20" y="478" fill="#0e1521">└── anchors/</text>
+      <text x="20" y="498" fill="#7d8590">    └── 2026-06-30/mock_tsa.json  (480 B · 可信时间戳 + signature)</text>
+    </g>
+  </g>
+
+  <!-- audit.jsonld 摘要 -->
+  <g transform="translate(660,280)">
+    <rect width="596" height="240" rx="8" fill="#ffffff" stroke="#cccccc"/>
+    <text x="20" y="32" fill="#0e1521" font-size="16" font-weight="700">audit.jsonld · 摘录</text>
+    <g font-family="ui-monospace,Menlo,monospace" font-size="11">
+      <text x="20" y="60" fill="#0e1521">{</text>
+      <text x="40" y="78" fill="#0e1521">"@context": "https://www.w3.org/ns/activitystreams",</text>
+      <text x="40" y="96" fill="#0e1521">"@type": "CaseFlipAuditPackage",</text>
+      <text x="40" y="114" fill="#0e1521">"package_id": "audit-20260630-112218",</text>
+      <text x="40" y="132" fill="#0e1521">"schema_version": "v1",</text>
+      <text x="40" y="150" fill="#0e1521">"rule_version_id": "default-v1",</text>
+      <text x="40" y="168" fill="#0e1521">"algo_used": "sm3",</text>
+      <text x="40" y="186" fill="#0e1521">"merkle_root": "e2c4a8b1d7f3e6c9b0a4d8f1...",</text>
+      <text x="40" y="204" fill="#0e1521">"node_count": 256,</text>
+      <text x="40" y="222" fill="#0e1521">"generated_at": "2026-06-30T11:22:18+08:00"</text>
+      <text x="20" y="240" fill="#0e1521">}</text>
+    </g>
+  </g>
+
+  <!-- PDF 第一页 mock -->
+  <g transform="translate(660,536)">
+    <rect width="596" height="240" rx="8" fill="#ffffff" stroke="#cccccc"/>
+    <text x="20" y="32" fill="#0e1521" font-size="16" font-weight="700">audit.pdf · 第一页</text>
+    <line x1="20" y1="44" x2="576" y2="44" stroke="#cccccc"/>
+
+    <text x="20" y="68" fill="#0e1521" font-size="14" font-weight="700">批次审计摘要</text>
+    <text x="20" y="92" fill="#0e1521" font-size="12">生成时间：2026-06-30 11:22:18 (UTC+8)</text>
+    <text x="20" y="110" fill="#0e1521" font-size="12">数据所在科室：病案室 · 翻拍员工作终端</text>
+    <text x="20" y="128" fill="#0e1521" font-size="12">规则版本：default-v1 · 锚定后端：mock_tsa</text>
+    <text x="20" y="146" fill="#0e1521" font-size="12">算法：SM3 · 节点数：256 · 批次 Merkle 根：e2c4a8b1...</text>
+
+    <text x="20" y="174" fill="#0e1521" font-size="14" font-weight="700">分布</text>
+    <text x="20" y="196" fill="#3fb950" font-size="12">通过 (pass)   198   77.3%</text>
+    <text x="20" y="212" fill="#d29922" font-size="12">警示 (warn)    47   18.4%</text>
+    <text x="20" y="228" fill="#f85149" font-size="12">阻断 (fail)    11    4.3%</text>
+  </g>
+</svg>

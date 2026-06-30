@@ -1,0 +1,99 @@
+# case-flip-live-warden · 一键 docker-compose
+# 关键设计：
+#   • `networks.flipnet` internal=true → 容器间无任何 egress 通道，唯一的 loopback 暴露 7788
+#   • `read_only: true` 把根文件系统只读；`tmpfs` 仅 `/tmp` `/run` 与 `/data` 的写入点
+#   • `cap_drop: [ALL]` + `cap_add: [NET_ADMIN]` 仅给隔离层 iptables 最小权限
+#   • `security_opt: no-new-privileges` 防 setuid 提权
+#   • `init: true` 容器内 PID 1 用 tini，回收僵尸线程
+#   • `healthcheck` 走 :7788/health，与 Dockerfile 同步
+# 启动后请先 `docker compose exec flipwarden /app/scripts/apply_isolation.sh` 启用 iptables 规则。
+# 此时 `python -m flipwarden.isolation.verify_isolation --out /data/isolation_report.json` 会输出 PASS。
+---
+version: "3.9"
+
+services:
+  flipwarden:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: case-flip-live-warden:0.1.0
+    container_name: flipwarden
+    hostname: flipwarden-edge
+    user: flip
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+      - /run:size=16m
+    volumes:
+      - flipwarden-data:/data
+      - flipwarden-logs:/logs
+      # 把 demo.sh + 入口脚本挂载进来（脚本更改后无需重建镜像）
+      - ./scripts:/app/scripts:ro
+      - ./rules:/app/rules:ro
+    environment:
+      FLIPWARDEN_DATA_DIR: /data
+      FLIPWARDEN_LOG_DIR: /logs
+      FLIPWARDEN_HOST: 127.0.0.1
+      FLIPWARDEN_PORT: "7788"
+      TZ: Asia/Shanghai
+    networks:
+      flipnet:
+        ipv4_address: 172.30.0.10
+    expose:
+      - "7788"
+    ports:
+      # 只暴露到 host loopback，外部网络无法直连
+      - "127.0.0.1:7788:7788"
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_ADMIN
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:7788/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+
+  # 大屏可选服务；通过反向端口映射到 host loopback 7788 静态页
+  dashboard:
+    image: nginx:1.27-alpine
+    container_name: flipwarden-dashboard
+    user: nginx
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx:size=32m
+      - /var/run:size=8m
+    volumes:
+      - ./flipwarden/web:/usr/share/nginx/html:ro
+    networks:
+      flipnet:
+        ipv4_address: 172.30.0.11
+    ports:
+      - "127.0.0.1:7788:80"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      flipwarden:
+        condition: service_healthy
+    restart: unless-stopped
+    profiles:
+      - demo
+
+networks:
+  flipnet:
+    driver: bridge
+    internal: true  # 禁止任何 egress（与 NEWS_SEED 数据不出科对齐）
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+volumes:
+  flipwarden-data:
+  flipwarden-logs:

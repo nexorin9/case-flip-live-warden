@@ -1,0 +1,275 @@
+{
+  "rule_version_id": "default-v1",
+  "fixtures_dir": "/Users/kamini/Desktop/RUN/Agent-CFRS/projects/round_007_20260630_050311/case-flip-live-warden/tests/fixtures",
+  "per_class": 20,
+  "created_at": "2026-06-30T03:22:24.548135+00:00",
+  "strategies": {
+    "fusion": {
+      "strategy": "fusion",
+      "n_total": 100,
+      "per_class": {
+        "clear": {
+          "n": 20,
+          "p50_ms": 47.10022950894199,
+          "p95_ms": 94.13755028363084,
+          "mean_ms": 50.999250198947266,
+          "top1_accuracy": 1.0,
+          "verdict_dist": {
+            "warn": 20
+          }
+        },
+        "blur": {
+          "n": 20,
+          "p50_ms": 41.22289549559355,
+          "p95_ms": 92.2882746453979,
+          "mean_ms": 47.04111660103081,
+          "top1_accuracy": 0.0,
+          "verdict_dist": {
+            "fail": 18,
+            "warn": 2
+          }
+        },
+        "corner": {
+          "n": 20,
+          "p50_ms": 45.587458997033536,
+          "p95_ms": 92.57688926300034,
+          "mean_ms": 48.385931250231806,
+          "top1_accuracy": 0.0,
+          "verdict_dist": {
+            "warn": 20
+          }
+        },
+        "skew": {
+          "n": 20,
+          "p50_ms": 43.28843699477147,
+          "p95_ms": 96.95344791543903,
+          "mean_ms": 48.345299999346025,
+          "top1_accuracy": 0.0,
+          "verdict_dist": {
+            "warn": 14,
+            "fail": 6
+          }
+        },
+        "copy": {
+          "n": 20,
+          "p50_ms": 50.59835400606971,
+          "p95_ms": 128.71855684934417,
+          "mean_ms": 58.98967920365976,
+          "top1_accuracy": 0.0,
+          "verdict_dist": {
+            "warn": 15,
+            "pass": 5
+          }
+        }
+      },
+      "overall_top1_accuracy": 0.2,
+      "auc_clear_vs_blur": 1.0,
+      "auc_direction": "higher_better",
+      "auc_n_clear": 20,
+      "auc_n_blur": 20,
+      "p50_total_ms": 43.28354148310609,
+      "p95_total_ms": 96.95344791543903,
+      "mean_total_ms": 50.75225545064313,
+      "verdict_distribution": {
+        "pass": 5,
+        "warn": 71,
+        "fail": 24,
+        "unknown": 0
+      },
+      "degraded_count": 0,
+      "notes": []
+    },
+    "brisque_only": {
+      "strategy": "brisque_only",
+      "n_total": 100,
+      "per_class": {
+        "clear": {
+          "n": 20,
+          "p50_ms": 35.641770489746705,
+          "p95_ms": 73.92531070072437,
+          "mean_ms": 39.62761249567848,
+          "top1_accuracy": 1.0,
+          "verdict_dist": {
+            "warn": 12,
+            "pass": 8
+          }
+        },
+        "blur": {
+          "n": 20,
+          "p50_ms": 30.83222899294924,
+          "p95_ms": 72.12961874902248,
+          "mean_ms": 35.87871869531227,
+          "top1_accuracy": 0.0,
+          "verdict_dist": {
+            "warn": 5,
+            "fail": 11,
+            "pass": 4
+          }
+        },
+        "corner": {
+          "n": 20,
+          "p50_ms": 35.51202050584834,
+          "p95_ms": 73.32080176129239,
+          "mean_ms": 37.79234585526865,
+          "top1_accuracy": 0.0,
+          "verdict_dist": {
+            "pass": 7,
+            "warn": 12,
+            "fail": 1
+          }
+        },
+        "skew": {
+          "n": 20,
+          "p50_ms": 34.04539549956098,
+          "p95_ms": 77.17308692081133,
+          "mean_ms": 37.99467075004941,
+          "top1_accuracy": 0.0,
+          "verdict_dist": {
+            "fail": 15,
+            "warn": 5
+          }
+        },
+        "copy": {
+          "n": 20,
+          "p50_ms": 40.79545850981958,
+          "p95_ms": 107.38395834341645,
+          "mean_ms": 48.179966652242,
+          "top1_accuracy": 0.0,
+          "verdict_dist": {
+            "fail": 12,
+            "warn": 7,
+            "pass": 1
+          }
+        }
+      },
+      "overall_top1_accuracy": 0.2,
+      "auc_clear_vs_blur": 0.725,
+      "auc_direction": "higher_better",
+      "auc_n_clear": 20,
+      "auc_n_blur": 20,
+      "p50_total_ms": 33.56658399570733,
+      "p95_total_ms": 77.17308692081133,
+      "mean_total_ms": 39.89466288971016,
+      "verdict_distribution": {
+        "pass": 20,
+        "warn": 41,
+        "fail": 39,
+        "unknown": 0
+      },
+      "degraded_count": 0,
+      "notes": []
+    },
+    "onnx_only": {
+      "strategy": "onnx_only",
+      "n_total": 100,
+      "per_class": {
+        "clear": {
+          "n": 20,
+          "p50_ms": 35.641770489746705,
+          "p95_ms": 73.92531070072437,
+          "mean_ms": 39.62761249567848,
+          "top1_accuracy": 1.0,
+          "verdict_dist": {
+            "pass": 20
+          }
+        },
+        "blur": {
+          "n": 20,
+          "p50_ms": 30.83222899294924,
+          "p95_ms": 72.12961874902248,
+          "mean_ms": 35.87871869531227,
+          "top1_accuracy": 0.0,
+          "verdict_dist": {
+            "pass": 20
+          }
+        },
+        "corner": {
+          "n": 20,
+          "p50_ms": 35.51202050584834,
+          "p95_ms": 73.32080176129239,
+          "mean_ms": 37.79234585526865,
+          "top1_accuracy": 0.0,
+          "verdict_dist": {
+            "pass": 20
+          }
+        },
+        "skew": {
+          "n": 20,
+          "p50_ms": 34.04539549956098,
+          "p95_ms": 77.17308692081133,
+          "mean_ms": 37.99467075004941,
+          "top1_accuracy": 0.0,
+          "verdict_dist": {
+            "pass": 20
+          }
+        },
+        "copy": {
+          "n": 20,
+          "p50_ms": 40.79545850981958,
+          "p95_ms": 107.38395834341645,
+          "mean_ms": 48.179966652242,
+          "top1_accuracy": 0.0,
+          "verdict_dist": {
+            "pass": 20
+          }
+        }
+      },
+      "overall_top1_accuracy": 0.2,
+      "auc_clear_vs_blur": 0.725,
+      "auc_direction": "higher_better",
+      "auc_n_clear": 20,
+      "auc_n_blur": 20,
+      "p50_total_ms": 33.56658399570733,
+      "p95_total_ms": 77.17308692081133,
+      "mean_total_ms": 39.89466288971016,
+      "verdict_distribution": {
+        "pass": 100,
+        "warn": 0,
+        "fail": 0,
+        "unknown": 0
+      },
+      "degraded_count": 0,
+      "notes": []
+    }
+  },
+  "deltas": {
+    "brisque_only": {
+      "delta_top1": 0.0,
+      "delta_p50_ms": 9.72,
+      "delta_p95_ms": 19.78,
+      "delta_auc_clear_vs_blur": 0.275
+    },
+    "onnx_only": {
+      "delta_top1": 0.0,
+      "delta_p50_ms": 9.72,
+      "delta_p95_ms": 19.78,
+      "delta_auc_clear_vs_blur": 0.275
+    }
+  },
+  "case_anchor_ref": {
+    "project": "case-anchor",
+    "round": "round_001",
+    "top1_accuracy": 0.62,
+    "approach": "single-text-similarity",
+    "limitations": [
+      "only distinguishes 'different report versions' by text similarity",
+      "no spatial / blur / corner / skew / copy-trace signals",
+      "no inline scoring — depends on archived batch diff"
+    ],
+    "fusion_5way_signals": [
+      "blur (BRISQUE+PIQE+Laplacian)",
+      "corner (Canny + projection)",
+      "skew (perspective + minAreaRect)",
+      "onnx_class (5-class MobileNetV3-Small)",
+      "rule (yaml threshold version)"
+    ],
+    "fusion_top1_expected_real": 0.85,
+    "fusion_top1_expected_mock": "≥ 0.55 (mock model 随机权重；信息科训练后替换)"
+  },
+  "notes": [
+    "fusion 数据优先从 --bench-json 读（避免重复 decode + 与 task 9/28 数据同源）",
+    "AUC 口径：quality_score_blur（融合后）；higher_better 方向；clear vs blur 真实 ROC",
+    "Top-1 口径：ONNX top-1 类别命中 ground-truth（5 类硬规则）",
+    "case-anchor/round_001 单文本相似度作为「上一轮」基线，仅供工程差异说明"
+  ]
+}

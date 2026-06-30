@@ -1,0 +1,59 @@
+# --- Sensitive / runtime secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Python virtualenvs ---
+venv/
+.venv/
+env/
+.python-version
+
+# --- Node (FastAPI frontend) ---
+node_modules/
+package-lock.json
+yarn.lock
+
+# --- ONNX model download cache ---
+*.onnx
+*.onnx.download
+models/
+
+# --- Local data / outputs (case archives, logs, caches) ---
+data/
+logs/
+tmp/
+temp/
+.cache/
+
+# --- Python build / test / lint caches ---
+dist/
+build/
+coverage/
+.coverage
+htmlcov/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.benchmark_cache/
+*.egg-info/
+
+# --- Frontend build output (Vue3 CDN 无此目录，仅占位) ---
+.next/
+.nuxt/
+.parcel-cache/
+
+# --- Round metadata (must not enter project) ---
+score.json
+
+# --- Misc temporary ---
+*.tmp
+*.temp
+*.log
+*.swp
+.DS_Store
+Thumbs.db
